@@ -1,9 +1,9 @@
 <p align="center"><img src="banner.svg" alt="Nexus Agent Runtime — multi-agent orchestration console" width="100%"/></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/AI%20Agents-Multi--Agent%20System-2563eb?style=for-the-badge" alt="AI Agents"/>
-  <img src="https://img.shields.io/badge/Agent%20Orchestration-LLM%20Workflow-7c3aed?style=for-the-badge" alt="Agent Orchestration"/>
-  <img src="https://img.shields.io/badge/No%20Build%20Step-Vanilla%20JS-059669?style=for-the-badge" alt="No build step"/>
+  <img src="https://img.shields.io/badge/AI%20Agents-Multi--Agent%20System-0e7490?style=for-the-badge" alt="AI Agents"/>
+  <img src="https://img.shields.io/badge/Agent%20Orchestration-LLM%20Workflow-0d9488?style=for-the-badge" alt="Agent Orchestration"/>
+  <img src="https://img.shields.io/badge/No%20Build%20Step-Vanilla%20JS-155e75?style=for-the-badge" alt="No build step"/>
   <img src="https://img.shields.io/badge/License-MIT-0f172a?style=for-the-badge" alt="MIT License"/>
 </p>
 
@@ -24,6 +24,8 @@ No API keys. No build step. No network calls. Open `index.html` and run a missio
 ---
 
 ## ✨ Features
+
+> **Design:** premium dark aurora glass — gradient mesh on a near-black base, frosted panels with gradient borders, cyan/teal accents, animated agent status, tabular cost figures, responsive and `prefers-reduced-motion` aware.
 
 | Feature | What it does |
 |---|---|
@@ -82,8 +84,8 @@ in Node today and portable to a server or real LLM providers tomorrow.
 ```text
 nexus-agent-runtime/
 ├── index.html            # Console UI + SEO meta + structured data
-├── banner.svg            # Glass banner
-├── css/styles.css        # Light glassmorphism design system
+├── banner.svg            # Dark glass banner
+├── css/styles.css        # Premium dark glass design system (cyan/teal)
 ├── js/
 │   ├── agents.js         # Agent registry, pricing, presets, decomposition
 │   ├── engine.js         # Deterministic run engine + conflict model
@@ -157,3 +159,26 @@ MIT — use it, fork it, ship it. See [`LICENSE`](LICENSE).
 
 <p align="center"><sub>Built by <strong>Yuvraj Pathak</strong> · Independent developer · UI/UX, web tools & AI products · Lucknow, India</sub></p>
 <p align="center"><sub>Keywords: ai agents · multi-agent system · agent orchestration · llm workflow · autonomous agents · task decomposition · conflict resolution · token cost dashboard</sub></p>
+
+## 🚀 Try it in 30 seconds
+
+```bash
+git clone https://github.com/MisterYuvrajPathak/nexus-agent-runtime.git
+cd nexus-agent-runtime
+# open index.html in your browser — that's it, no build step
+```
+
+**First thing to try:** Pick a preset scenario (content pipeline / trading research / e-commerce launch), press run, and watch the Judge settle a real conflict.
+
+## ⭐ Why star this repo?
+
+Watch Planner, Researcher, Builder, Reviewer and Judge agents run a goal — with conflict resolution and live token cost.
+
+- **Free & open source (MIT)** — use it, fork it, learn from it
+- **No signup, no tracking** — everything runs locally in your browser
+- **Readable vanilla code** — HTML/CSS/JS you can actually study, no framework magic
+
+If this saved you time or taught you something, a ⭐ star helps other creators/developers discover it — and tells me to keep building tools like this. Issues and pull requests are welcome.
+
+---
+Built by [Yuvraj Pathak](https://github.com/MisterYuvrajPathak) — independent developer building UI/UX, web tools and AI products.

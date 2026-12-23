@@ -13,14 +13,15 @@
   <meta property="og:description" content="Compose a goal. Five specialised AI agents plan, research, build, review and judge — with a live cost dashboard and conflict resolution." />
   <meta property="og:image" content="banner.svg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#2563eb" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%232563eb'/%3E%3Ccircle cx='50' cy='50' r='16' fill='white'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#05070d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%230e7490'/%3E%3Ccircle cx='50' cy='50' r='16' fill='white'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/styles.css" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nexus Agent Runtime","applicationCategory":"DeveloperApplication","operatingSystem":"Any (browser)","description":"Open-source multi-agent orchestration console with task decomposition, conflict resolution and token cost tracking.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to console</a>
   <div class="aurora" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
 
   <header class="topbar glass">
@@ -38,10 +39,10 @@
       <a href="#costs">Costs</a>
       <a href="#history">History</a>
     </nav>
-    <span class="pill live" id="run-state">● Idle</span>
+    <span class="pill live" id="run-state" role="status" aria-live="polite">● Idle</span>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero">
       <p class="eyebrow">AI AGENTS · LLM WORKFLOW · AUTONOMOUS SYSTEMS</p>
       <h1>One goal in.<br /><span class="grad">Five agents out.</span></h1>
@@ -63,7 +64,7 @@
 
       <label class="field">
         <span>Goal</span>
-        <textarea id="goal" rows="3" placeholder="e.g. Launch a faceless AI-tools Shorts channel: research competitors, write 10 hooks, draft a 7-day calendar, review for policy risk."></textarea>
+        <textarea id="goal" autocomplete="off" rows="3" placeholder="e.g. Launch a faceless AI-tools Shorts channel: research competitors, write 10 hooks, draft a 7-day calendar, review for policy risk."></textarea>
       </label>
 
       <fieldset class="field">
@@ -74,7 +75,7 @@
       <div class="row wrap">
         <label class="field inline">
           <span>Budget cap (USD)</span>
-          <input id="budget" type="number" min="0.01" step="0.01" value="0.50" />
+          <input id="budget" type="number" inputmode="decimal" autocomplete="off" min="0.01" step="0.01" value="0.50" />
         </label>
         <label class="field inline">
           <span>Speed</span>
@@ -85,9 +86,9 @@
           </select>
         </label>
         <div class="controls" role="group" aria-label="Run controls">
-          <button id="btn-run" class="btn primary">▶ Run mission</button>
-          <button id="btn-pause" class="btn" disabled>⏸ Pause</button>
-          <button id="btn-stop" class="btn danger" disabled>⏹ Stop</button>
+          <button type="button" id="btn-run" class="btn primary">▶ Run mission</button>
+          <button type="button" id="btn-pause" class="btn" disabled>⏸ Pause</button>
+          <button type="button" id="btn-stop" class="btn danger" disabled>⏹ Stop</button>
         </div>
       </div>
 
@@ -109,7 +110,7 @@
       <section id="log" class="glass card" aria-labelledby="log-title">
         <div class="card-head">
           <h2 id="log-title">🧭 Execution timeline</h2>
-          <button id="btn-clear-log" class="btn small ghost">Clear</button>
+          <button type="button" id="btn-clear-log" class="btn small ghost">Clear</button>
         </div>
         <ol id="timeline" class="timeline" aria-live="polite">
           <li class="empty">No run yet. Compose a goal or launch a preset scenario.</li>
@@ -124,9 +125,9 @@
         <div class="budget-meter" role="progressbar" aria-label="Budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="budget-meter">
           <span id="budget-fill"></span>
         </div>
-        <p class="budget-line"><strong id="cost-total">$0.0000</strong> estimated · <span id="token-total">0 tokens</span></p>
+        <p class="budget-line" aria-live="polite"><strong id="cost-total">$0.0000</strong> estimated · <span id="token-total">0 tokens</span></p>
         <p id="budget-warning" class="warning" hidden>⚠️ Budget cap reached — runtime is holding further spend. Raise the cap or stop the run.</p>
-        <div id="cost-rows"></div>
+        <div id="cost-rows" aria-label="Per-agent cost breakdown"></div>
         <p class="hint">Estimates use blended per-1K-token rates per role. Swap in your provider pricing in <code>js/agents.js</code>.</p>
       </section>
     </div>
@@ -135,8 +136,8 @@
       <div class="card-head">
         <h2 id="history-title">🗂 Run history</h2>
         <div class="row">
-          <button id="btn-export-json" class="btn small" disabled>Export JSON</button>
-          <button id="btn-export-md" class="btn small" disabled>Export Markdown</button>
+          <button type="button" id="btn-export-json" class="btn small" disabled>Export JSON</button>
+          <button type="button" id="btn-export-md" class="btn small" disabled>Export Markdown</button>
         </div>
       </div>
       <div id="history-list" class="history-list">
